@@ -1,5 +1,27 @@
 # Extensible Virtual Display Interface
 
+> [!WARNING]
+> **100% AI-generated GPU capture changes. NO HUMAN HAS READ OR REVIEWED THE CODE.**
+>
+> AI wrote all the Vino changes on this branch. The original EVDI code
+> predates this work. My only hands-on testing has been using it with Vino
+> on my own laptop. Both monitors feel smooth and the fans are much quieter.
+>
+> This is an experimental kernel module. It gives the display driver access
+> to desktop framebuffers. A failure could interrupt your session or crash
+> your system. Review the code and the
+> [rollback instructions](https://github.com/cameron1729/Vino/blob/gpu-encoder-prototype/docs/gpu-daily-module.md)
+> before installing it.
+
+## Vino GPU capture branch
+
+`gpu-shared-capture` adds CPU copy batching and experimental shared
+framebuffer capture ABI 2 to EVDI `v1.15.1`. The
+[Vino GPU driver](https://github.com/cameron1729/Vino/tree/gpu-encoder-prototype)
+uses this interface to copy desktop pixels on the Radeon GPU. See
+[GPU-PROTOTYPE.md](GPU-PROTOTYPE.md) for hardware limits and test results.
+
+## Upstream EVDI
 
 The Extensible Virtual Display Interface (EVDI) is a Linux&reg; kernel module that enables management of multiple screens, allowing user-space programs to take control over what happens with the image. It is essentially a virtual display you can add, remove and receive screen updates for, in an application that uses the `libevdi` library.
 
